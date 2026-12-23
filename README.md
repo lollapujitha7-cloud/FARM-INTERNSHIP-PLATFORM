@@ -197,3 +197,21 @@ A license has not yet been specified for this repository.
 ## Project Repository
 
 [Farm Internship Platform — GitHub](https://github.com/ShaikSameera-design/FARM-INTERNSHIP-PLATFORM)
+
+---
+
+## FieldCommand — Autonomous UAV & Ground Rover GCS (ROS 2 Integration)
+
+**FieldCommand** extends the FarmIntern Farmer Portal with a real-time, web-based Ground Control Station (GCS) for precision crop scouting and targeted pesticide spraying.
+
+### Key Robotics & Vision Capabilities
+* **Click-to-Define Satellite Survey:** Farmers click directly on Esri satellite farmland plots to set custom survey waypoints without needing flight-planning expertise.
+* **False-Positive Crop Filtering (OpenCV):** Uses HSV masking and contour shape analysis (`cv2.findContours`) to separate scattered **Fungal Leaf Blight** lesions (dispatches rover) from uniform **Dry / Harvest-Ready Foliage** (ignored to prevent chemical waste).
+* **Multi-Robot FIFO Coordination:** Detected blight coordinates are queued for an autonomous ground rover (`RVR`) that navigates to each flagged zone, executes targeted treatment, and updates live status pills (`PENDING SPRAY` -> `TREATED`).
+* **Safety Failsafes:** Continuous in-flight battery modeling with automatic Return-to-Launch (`RTL`) triggered at `<= 20%` battery.
+
+### Running the Full Robotics + Web Stack Locally
+1. **Start ROS 2 WebSocket Bridge:** `ros2 launch rosbridge_server rosbridge_websocket_launch.xml`
+2. **Start Multi-Robot & OpenCV Node:** `python3 ros2_gcs/drone_sim.py`
+3. **Start FastAPI Backend:** `cd backend && source venv/bin/activate && uvicorn app.main:app --reload --port 8000`
+4. **Start React Frontend:** `cd frontend && npm run dev`
