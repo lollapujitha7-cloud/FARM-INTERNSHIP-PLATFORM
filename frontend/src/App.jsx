@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import './index.css';
+import FieldCommand from './FieldCommand';
 
 const API = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
 const getToken = () => localStorage.getItem('farmintern_token') || sessionStorage.getItem('farmintern_token');
@@ -92,7 +93,7 @@ const roles = {
 };
 const navs = {
   student: [['overview','Overview','⌂'],['explore','Internships','◈'],['applications','My Applications','✓'],['progress','My Progress','↗'],['feedback','My Feedback','★'],['messages','Messages','◌'],['profile','Profile','◎']],
-  farmer: [['overview','Overview','⌂'],['opportunities','Manage Internships','◈'],['applicants','Manage Applicants','♧'],['placements','Placements','⚑'],['tasks','Task Studio','↗'],['evaluations','Publish Evaluations','★'],['messages','Messages','◌'],['reports','Reports','▦'],['profile','Farm Profile','◎']],
+  farmer: [['overview','Overview','⌂'],['fieldcommand','Field Command','◈'],['opportunities','Manage Internships','◈'],['applicants','Manage Applicants','♧'],['placements','Placements','⚑'],['tasks','Task Studio','↗'],['evaluations','Publish Evaluations','★'],['messages','Messages','◌'],['reports','Reports','▦'],['profile','Farm Profile','◎']],
   college: [['overview','Overview','⌂'],['students','Monitor Students','♧'],['monitor','Monitor Internships','◈'],['progress','Track Outcomes','↗'],['evaluations','Publish Feedback','★'],['messages','Messages','◌'],['reports','Reports','▦'],['profile','College Profile','◎']],
   admin: [['overview','Open Workspace','⌂'],['users','Manage Users','♧'],['internships','Monitor Internships','◈'],['applications','Monitor Applications','✓'],['placements','Monitor Placements','⚑'],['messages','Messages','◌'],['reports','Platform Reports','▦'],['profile','Admin Profile','◎']]
 };
@@ -2486,6 +2487,7 @@ function Shell({ user, onLogout, onUser }) {
   const props = { user, toast: setToast, refresh: load, setPage };
   const content = () => {
     if (page === 'overview') return <Overview {...props} dash={dash} notifications={notifications} />;
+    if (page === 'fieldcommand') return <FieldCommand />;
     if (['explore', 'opportunities', 'internships', 'monitor'].includes(page)) return <Internships {...props} view={page} />;
     if (page === 'applications') return <Applications {...props} />;
     if (page === 'applicants') return <Applicants {...props} />;
